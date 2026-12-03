@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
 
   <title>Centurions</title>
 
@@ -14,49 +15,121 @@
   <meta name="theme-color" content="#111111">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       background: #111;
       color: #fff;
       font-family: Arial, sans-serif;
       text-align: center;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
       padding: 60px 20px;
     }
 
-    img {
+    .logo {
       width: 180px;
       max-width: 80%;
+      margin-bottom: 20px;
     }
 
     h1 {
       color: #d4af37;
+      font-size: 26px;
     }
 
     p {
       line-height: 1.6;
     }
 
+    button {
+      width: 100%;
+      background: #d4af37;
+      color: #111;
+      border: none;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .footer {
-      color: #d4af37;
+      color: #aaa;
       margin-top: 40px;
-      font-size: 14px;
+      font-size: 13px;
     }
   </style>
 </head>
 
 <body>
 
-  <img src="./icon-512.png" alt="Centurions Basketball Club">
+  <div class="container">
 
-  <h1>MEMBER PORTAL</h1>
+    <img
+      class="logo"
+      src="./icon-512.png"
+      alt="Centurions Basketball Club"
+    >
 
-  <p>Welcome to the Centurions family.</p>
+    <h1>MEMBER PORTAL</h1>
 
-  <p>Home screen icon test.</p>
+    <p>Welcome to the Centurions family.</p>
 
-  <p class="footer">
-    Family • Fundamentals • Fun
-  </p>
+    <button id="openPortal" disabled>
+      Open Member Portal 🏀
+    </button>
+
+    <p id="message"></p>
+
+    <p class="footer">
+      Family • Fundamentals • Fun
+    </p>
+
+  </div>
+
+  <script>
+    const portalBase =
+      'https://script.google.com/macros/s/AKfycbwlo-SwrT3lk7f4GAI3v_-jvN58pz1xQGcvk1Qitzf9DaDfEX4wepP5ShioN6kpWWLe7w/exec';
+
+    const params = new URLSearchParams(
+      window.location.hash.substring(1)
+    );
+
+    const token = params.get('token');
+
+    const button = document.getElementById('openPortal');
+    const message = document.getElementById('message');
+
+    if (token) {
+      button.disabled = false;
+
+      button.addEventListener('click', function () {
+        const destination = new URL(portalBase);
+
+        destination.searchParams.set('action', 'member');
+        destination.searchParams.set('token', token);
+
+        window.location.href = destination.toString();
+      });
+
+    } else {
+      message.textContent =
+        'Please use your personal member link provided by the club.';
+    }
+  </script>
 
 </body>
 </html>
